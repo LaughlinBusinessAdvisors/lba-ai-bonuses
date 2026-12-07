@@ -55,6 +55,7 @@ Otherwise show:
   2  🗣️  Sounds Like Me      human
   3  ✍️  Content Partner     customer · research · write
   4  🗂️  Organize My Brain   dump · organize
+  5  📸 Picture Me          picture
 ```
 Say, in this spirit:
 
