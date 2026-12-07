@@ -22,7 +22,7 @@ jobs:
           $d = Join-Path $HOME ".claude\commands\lba"
           $n = (Get-ChildItem $d -Filter *.md).Count
           Write-Host "Commands installed: $n"
-          if ($n -ne 12) { throw "Expected 12 commands" }
+          if ($n -ne 13) { throw "Expected 13 commands" }
           if (Test-Path (Join-Path $d "handoff.md")) { throw "old command left behind" }
           $s = Get-Content (Join-Path $HOME "My Business Brain\.claude\settings.json") -Raw | ConvertFrom-Json
           Write-Host "Safety locks: $($s.permissions.deny.Count)"
@@ -47,7 +47,7 @@ jobs:
       - name: Check files, folder and safety locks
         run: |
           n=$(ls ~/.claude/commands/lba/*.md | wc -l | tr -d ' ')
-          echo "Commands installed: $n"; test "$n" = 12
+          echo "Commands installed: $n"; test "$n" = 13
           python3 -c "import json,os;print('Safety locks:',len(json.load(open(os.path.expanduser('~/My Business Brain/.claude/settings.json')))['permissions']['deny']))"
           cd ~/"My Business Brain" && pwd
       - name: Install Claude Code the way Anthropic's docs say
