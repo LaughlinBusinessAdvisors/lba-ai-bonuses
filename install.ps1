@@ -13,7 +13,7 @@ if (-not (Test-Path $set)) {
   '{"permissions":{"deny":["Read(~/.ssh/**)","Read(~/.aws/**)","Read(**/.env*)","Bash(rm:*)","Bash(curl:*)","Bash(wget:*)","PowerShell(Remove-Item:*)","PowerShell(Invoke-WebRequest:*)","PowerShell(Invoke-RestMethod:*)"]}}' | Set-Content -Encoding ascii $set
 }
 foreach ($old in "handoff","week") { Remove-Item -Force -ErrorAction SilentlyContinue (Join-Path $dest "$old.md") }
-foreach ($c in "start","teach","prove","build","customer","research","write","human","dump","organize","my","update") {
+foreach ($c in "start","teach","prove","build","customer","research","write","human","dump","organize","picture","my","update") {
   try {
     Invoke-WebRequest -UseBasicParsing "$repo/commands/lba/$c.md" -OutFile (Join-Path $dest "$c.md")
   } catch {

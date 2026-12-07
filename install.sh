@@ -13,7 +13,7 @@ cat > "$S" <<'JSON'
 JSON
 fi
 rm -f "$DEST/handoff.md" "$DEST/week.md"
-for c in start teach prove build customer research write human dump organize my update; do
+for c in start teach prove build customer research write human dump organize picture my update; do
   curl -fsSL "$REPO/commands/lba/$c.md" -o "$DEST/$c.md" || { echo "Couldn't download $c. Check your internet and try again."; exit 1; }
 done
 cat <<'ART'
