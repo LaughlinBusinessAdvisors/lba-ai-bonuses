@@ -38,7 +38,12 @@ jobs:
           $p = [Environment]::GetEnvironmentVariable("Path","Machine") + ";" + [Environment]::GetEnvironmentVariable("Path","User")
           powershell -NoProfile -Command "`$env:Path='$p'; claude --version"
   mac:
-    runs-on: macos-latest
+    # GitHub's Mac machines are often full. This job is a bonus check: if no Mac is free it
+    # gives up after 20 minutes without failing the run. The Mac install is also tested
+    # on Craig's Mac with a throwaway home folder before each release.
+    runs-on: macos-14
+    timeout-minutes: 20
+    continue-on-error: true
     steps:
       - name: Install bonuses exactly like an owner
         run: |
